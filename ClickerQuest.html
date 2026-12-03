@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AP Computer Science Principles - ClickerQuest -->
+<!-- AP Computer Science Principles - CookieEmpire -->
 <html>
 
 <head>
@@ -69,6 +69,7 @@
         <!-- Output Displays -->
         <h2 x-text="`Points: ${score}`"></h2>
         <h3 x-text="`Points per Click: ${clickValue}`"></h3>
+        <h3 x-text="`Auto Clicks per Second: ${autoClicks}`"></h3>
 
         <!-- Main User Input -->
         <button class="main-btn" @click="clickBtn()">CLICK HERE!</button>
@@ -78,14 +79,50 @@
         <!-- Shop Section -->
         <h2>Shop</h2>
 
+        <button class="shop-btn" @click="buyAutoClicker()" 
+                x-text="`Auto Clicker (+1/sec) — Cost: ${autoClickerCost} pts`"></button>
+
         <button class="shop-btn" @click="buyUpgrade(0)" 
-                x-text="`Level 1 Upgrade (+1 Click) — Cost: ${upgradeCosts[0]} pts`"></button>
+                x-text="`Bronze (+1 Click) — Cost: ${upgradeCosts[0]} pts`"></button>
 
         <button class="shop-btn" @click="buyUpgrade(1)" 
-                x-text="`Level 2 Upgrade (+5 Clicks) — Cost: ${upgradeCosts[1]} pts`"></button>
+                x-text="`Silver (+5 Clicks) — Cost: ${upgradeCosts[1]} pts`"></button>
 
         <button class="shop-btn" @click="buyUpgrade(2)" 
-                x-text="`Level 3 Upgrade (+20 Clicks) — Cost: ${upgradeCosts[2]} pts`"></button>
+                x-text="`Gold (+20 Clicks) — Cost: ${upgradeCosts[2]} pts`"></button>
+        
+        <button class="shop-btn" @click="buyUpgrade(3)" 
+                x-text="`Platinum (+30 Clicks) — Cost: ${upgradeCosts[3]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(4)" 
+                x-text="`Diamond (+75 Clicks) — Cost: ${upgradeCosts[4]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(5)" 
+                x-text="`Master (+200 Clicks) — Cost: ${upgradeCosts[5]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(6)" 
+                x-text="`Grandmaster (+500 Clicks) — Cost: ${upgradeCosts[6]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(7)" 
+                x-text="`Mythic (+1200 Clicks) — Cost: ${upgradeCosts[7]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(8)" 
+                x-text="`Legend (+3000 Clicks) — Cost: ${upgradeCosts[8]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(9)" 
+                x-text="`Immortal (+7500 Clicks) — Cost: ${upgradeCosts[9]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(10)" 
+                x-text="`Celestial (+20000 Clicks) — Cost: ${upgradeCosts[10]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(11)" 
+                x-text="`Galactic (+50000 Clicks) — Cost: ${upgradeCosts[11]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(12)" 
+                x-text="`Cosmic (+150000 Clicks) — Cost: ${upgradeCosts[12]} pts`"></button>
+
+        <button class="shop-btn" @click="buyUpgrade(13)" 
+                x-text="`Universal (+500000 Clicks) — Cost: ${upgradeCosts[13]} pts`"></button>
 
         <p class="error-msg" x-text="message"></p>
 
@@ -96,7 +133,7 @@
     <footer>
         <p>© 2026-2027<br>
             AP Computer Science Principles<br>
-            George Washington High School</p>
+            George Washington High School<br>
             Help From Gemini</p>
     </footer>
 
@@ -106,14 +143,37 @@
                 // Variables & Data List (Matching Plan)
                 score: 0,
                 clickValue: 1,
-                upgradeCosts: [50, 150, 500],
-                upgradeBoosts: [1, 5, 20],
+                autoClicks: 0,
+                autoClickerCost: 100,
+                upgradeCosts: [50, 150, 500, 1000, 2500, 6000, 15000, 40000, 100000, 250000, 600000, 1500000, 4000000, 10000000],
+                upgradeBoosts: [1, 5, 20, 30, 75, 200, 500, 1200, 3000, 7500, 20000, 50000, 150000, 500000],
                 message: '',
+
+                // Run Auto Clicker every second
+                init() {
+                    setInterval(() => {
+                        if (this.autoClicks > 0) {
+                            this.score += this.autoClicks * this.clickValue;
+                        }
+                    }, 1000);
+                },
 
                 // Main Click Handler
                 clickBtn() {
                     this.score += this.clickValue;
                     this.message = '';
+                },
+
+                // Auto Clicker Purchase Function
+                buyAutoClicker() {
+                    if (this.score >= this.autoClickerCost) {
+                        this.score -= this.autoClickerCost;
+                        this.autoClicks += 1;
+                        this.autoClickerCost = Math.round(this.autoClickerCost * 1.5);
+                        this.message = '';
+                    } else {
+                        this.message = 'Not enough points!';
+                    }
                 },
 
                 // Upgrade Function & Conditional Algorithm (Matching Plan)
@@ -132,7 +192,9 @@
                 resetGame() {
                     this.score = 0;
                     this.clickValue = 1;
-                    this.upgradeCosts = [50, 150, 500];
+                    this.autoClicks = 0;
+                    this.autoClickerCost = 100;
+                    this.upgradeCosts = [50, 150, 500, 1000, 2500, 6000, 15000, 40000, 100000, 250000, 600000, 1500000, 4000000, 10000000];
                     this.message = '';
                 }
             }));
